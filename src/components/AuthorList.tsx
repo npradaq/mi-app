@@ -12,7 +12,7 @@ function truncate(s: string, n = 180) {
 }
 
 export default function AuthorList() {
-  const { authors, startEdit, removeAuthor } = useAuthors();
+  const { authors, startEdit, removeAuthor, changeFavState, isFav } = useAuthors();
   const router = useRouter();
   const { t } = useTranslation();
 
@@ -29,6 +29,10 @@ export default function AuthorList() {
     }
   }
 
+  function onFav(id: number) {
+    changeFavState(id);
+  }
+
   return (
     <div className="container">
       <div className="row g-3">
@@ -42,7 +46,9 @@ export default function AuthorList() {
                 <div className="card-subtitle text-muted mb-2">
                   Nacimiento: {a.birthDate}
                 </div>
-                <p className="card-text">{truncate(a.description ?? "", 180)}</p>
+                <p className="card-text">
+                  {truncate(a.description ?? "", 180)}
+                </p>
               </div>
 
               <div className="card-footer bg-transparent border-0 pt-0">
@@ -52,6 +58,13 @@ export default function AuthorList() {
                     onClick={() => onEdit(a)}
                   >
                     {t("edit")}
+                  </button>
+                  <button
+                    style={{ backgroundColor: isFav(a.id) ? "#ffd700" : "", color: isFav(a.id) ? "#212529" : "" }}
+                    className="btn btn-outline-secondary btn-sm"
+                    onClick={() => onFav(a.id)}
+                  >
+                    {t("Favorite")}
                   </button>
                   <button
                     className="btn btn-danger btn-sm"

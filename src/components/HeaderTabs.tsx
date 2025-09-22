@@ -10,6 +10,7 @@ const TABS = [
     { href: "/crear", label: "Create" },
     { href: "/autores", label: "Authors" },
     { href: "/gestionar", label: "Manage" },
+    { href: "/favoritos", label: "Favorites"}, 
 ];
 
 export default function HeaderTabs() {

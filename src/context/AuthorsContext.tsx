@@ -5,6 +5,7 @@ import type { Author, AuthorInput, AuthorApi } from "@/types/author";
 
 type AuthorsContextType  = {
     authors: Author[];
+    favAuthors: Author[];
     editing: Author | null;
 
     addAuthor: (input: AuthorInput) => void;
@@ -13,6 +14,8 @@ type AuthorsContextType  = {
     startEdit: (a: Author) => void;
     cancelEdit: () => void;
     applyEdit: (updated: Author) => void;
+    changeFavState: (id: number) => void;
+    isFav: (id: number) => boolean;
 };
 
 const AuthorsContext = createContext<AuthorsContextType | undefined>(undefined);
@@ -29,6 +32,7 @@ function normalize(api:AuthorApi): Author {
 
 export function AuthorsProvider({ children }: {children: React.ReactNode}) {
     const [authors, setAuthors] = useState<Author[]>([]);
+    const [favAuthors, setFavAuthors] = useState<Author[]>([]);
     const [editing, setEditing] = useState<Author | null>(null);
 
     useEffect(() => {
@@ -70,9 +74,23 @@ export function AuthorsProvider({ children }: {children: React.ReactNode}) {
     setEditing(null);
   }
 
+  function changeFavState(id: number){
+    const author = authors.find((a) => a.id === id);
+    if (author && !favAuthors.some((a) => a.id === id)) {
+        setFavAuthors((prev) => [...prev, author]);
+    }
+    else if (author && favAuthors.some((a) => a.id === id)) {
+        setFavAuthors((prev) => prev.filter((a) => a.id !== id));
+    }
+  }
+
+  function isFav(id: number){
+    return favAuthors.some((a) => a.id === id);
+  }
+
   return (
     <AuthorsContext.Provider
-      value={{ authors, editing, addAuthor, removeAuthor, startEdit, cancelEdit, applyEdit }}
+      value={{ authors, favAuthors, editing, addAuthor, removeAuthor, startEdit, cancelEdit, applyEdit, changeFavState, isFav}}
     >
       {children}
     </AuthorsContext.Provider>
