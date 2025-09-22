@@ -1,16 +1,17 @@
 /** @type {import('jest').Config} */
 module.exports = {
   rootDir: __dirname,
+
   testEnvironment: "jsdom",
-  setupFilesAfterEnv: ["./jest.setup.ts"],
-  moduleNameMapper: {
-    "^@/(.*)$": "./src/$1",
-    "\\.(css|less|sass|scss)$": "identity-obj-proxy",
-  },
+
+  setupFilesAfterEnv: ["<rootDir>/jest.setup.ts"],
+
   transform: {
-    "^.+\\.(ts|tsx)$": ["ts-jest", { tsconfig: "tsconfig.json" }],
+    "^.+\\.(ts|tsx)$": ["ts-jest", { tsconfig: "<rootDir>/tsconfig.jest.json" }]
   },
 
-  testMatch: ["./tests/**/*.(test|tests|spec).[tj]sx?"],
+  moduleNameMapper: {
+    "^@/(.*)$": "<rootDir>/src/$1",
+    "\\.(css|less|sass|scss)$": "identity-obj-proxy"
+  }
 };
-

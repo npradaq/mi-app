@@ -9,5 +9,5 @@ jest.mock("react-i18next", () => ({
     t: (k: string, opts?: TOptions) =>
       typeof opts?.defaultValue === "string" ? opts.defaultValue : k,
   }),
-  initReactI18next: { type: "3rdParty", init: jest.fn() }
+  initReactI18next: { type: "3rdParty", init: jest.fn() },
 }));
